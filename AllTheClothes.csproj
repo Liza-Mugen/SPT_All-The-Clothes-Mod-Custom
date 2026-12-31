@@ -11,14 +11,6 @@
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
   </PropertyGroup>
 
-
-  <!-- 【追加】refフォルダ内のサンプルコードがビルド対象に混ざるのを防ぐ -->
-  <ItemGroup>
-    <Compile Remove="ref\**" />
-    <EmbeddedResource Remove="ref\**" />
-    <None Remove="ref\**" />
-  </ItemGroup>
-
   <ItemGroup>
     <Content Include="bundles\**">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
@@ -40,7 +32,6 @@
     </Content>
   </ItemGroup>
 
-  <!-- 【変更】SPTarkov.* (4.1.0) を SPTushonka.* (5.0.1) に変更 -->
   <ItemGroup>
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
     <PackageReference Include="SPTushonka.Common" Version="5.0.1" />
