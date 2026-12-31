@@ -1,17 +1,24 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-  <PropertyGroup>
+   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>preview</LangVersion>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <Version>3.2.0</Version>
     <OutputPath>bin\$(Configuration)\SPT_Runtime\user\mods\$(ProjectName)\$(AssemblyName)\</OutputPath>
-	<PreserveCompilationContext>false</PreserveCompilationContext>
+    <PreserveCompilationContext>false</PreserveCompilationContext>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
   </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <GenerateDependencyFile>false</GenerateDependencyFile>
-  </PropertyGroup>
+
+
+  <!-- 【追加】refフォルダ内のサンプルコードがビルド対象に混ざるのを防ぐ -->
+  <ItemGroup>
+    <Compile Remove="ref\**" />
+    <EmbeddedResource Remove="ref\**" />
+    <None Remove="ref\**" />
+  </ItemGroup>
+
   <ItemGroup>
     <Content Include="bundles\**">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
@@ -25,18 +32,21 @@
     <Content Include="db\**">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-	<Content Include="LICENSE">
+    <Content Include="LICENSE">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-	<Content Include="README.md">
+    <Content Include="README.md">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
+
+  <!-- 【変更】SPTarkov.* (4.1.0) を SPTushonka.* (5.0.1) に変更 -->
   <ItemGroup>
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
-    <PackageReference Include="SPTarkov.Common" Version="4.1.0" />
-    <PackageReference Include="SPTarkov.DI" Version="4.1.0" />
-    <PackageReference Include="SPTarkov.Reflection" Version="4.1.0" />
-    <PackageReference Include="SPTarkov.Server.Core" Version="4.1.0" />
+    <PackageReference Include="SPTushonka.Common" Version="5.0.1" />
+    <PackageReference Include="SPTushonka.DI" Version="5.0.1" />
+    <PackageReference Include="SPTushonka.Reflection" Version="5.0.1" />
+    <PackageReference Include="SPTushonka.Server.Core" Version="5.0.1" />
   </ItemGroup>
+
 </Project>
