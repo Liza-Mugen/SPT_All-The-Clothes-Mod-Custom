@@ -1,9 +1,16 @@
-# All The Clothes v3.2.0
+# All The Clothes v3.2.1
 Author: RaiRaiTheRaichu
 
-### ---BUILT FOR SPT VERSION 4.1.2---
+change: Liza-Mugen
 
-Written from the ground up for SPT 4.0+, All The Clothes is back with more options than ever.
+### ---CAUTION---
+This is an unofficial version!!!
+
+Proper functionality is not guaranteed!!!
+
+### ---BUILT FOR SPT VERSION 5.0.1---
+
+Written from the ground up for SPT 5.0+, All The Clothes is back with more options than ever.
 Included out of the box are all Arena and Battlepass-only clothing, integrated into the trader services menu.
 All scav and boss clothing by default can be found on Fence's new Services tab*, all PMC clothing can be found on Ragman as usual.
 	- On SPT version 4.0.0 and 4.0.1, scav and boss clothing will always be found on Ragman. Please upgrade your version of SPT in order to use Service menus from other traders, including Fence.
@@ -30,10 +37,10 @@ Requirements:
 
 The following packages installed:
 - Newtonsoft.Json (`13.0.4`)
-- SPTarkov.Common (`4.1.0`)
-- SPTarkov.DI (`4.1.0`)
-- SPTarkov.Reflection (`4.1.0`)
-- SPTarkov.Server.Core (`4.1.0`)
+- SPTarkov.Common (`5.0.1`)
+- SPTarkov.DI (`5.0.1`)
+- SPTarkov.Reflection (`5.0.1`)
+- SPTarkov.Server.Core (`5.0.1`)
 (You can select `Manage NuGet Packages...` within the Dependencies tab of Visual Studio to install them. Pay special attention to the version being installed, mods compiled with packages marked `4.0.13`, for example, will not run on any version below that.)
 
 Open AllTheClothes.sln with Visual Studio and build the mod in Release mode.
@@ -162,6 +169,12 @@ If you're updating from an older version of the mod, please be sure to delete th
 
 #### v3.2.0 Changelog
 - Update for compatibility with SPT 4.1.0+
+
+#### v3.2.1 Changelog
+- Update for compatibility with SPT 5.0.0+
+- As Custom Bundles are not working, all arms have been changed to in-game versions as a temporary fix.
+- The tops and bottoms that were displayed in the Custom Bundle have been hidden.
+- Since it looks a bit different, I’ve added the Cultist Priest Top to the shop’s inventory.
 
 ## ---SWAPPING HEADS---
 
