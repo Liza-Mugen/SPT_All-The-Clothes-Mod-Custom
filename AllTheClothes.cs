@@ -9,6 +9,7 @@ using SPTarkov.Server.Core.Helpers.Server;
 using System.Reflection;
 using SPTarkov.Server.Core.Models.Spt.Tables;
 using SPTarkov.Server.Core.Models.Eft.Common;
+using System.Text.Json;
 
 namespace AllTheClothes
 {
@@ -16,10 +17,10 @@ namespace AllTheClothes
     {
         public string ModGuid { get; init; } = "com.rairaitheraichu.alltheclothes";
         public string Name { get; init; } = "AllTheClothes";
-        public string Author { get; init; } = "RaiRaiTheRaichu";
+        public string Author { get; init; } = "Right Cat";
         public List<string>? Contributors { get; init; }
-        public SemanticVersioning.Version Version { get; init; } = new("3.2.0");
-        public SemanticVersioning.Range SptVersion { get; init; } = new("~4.1.0");
+        public SemanticVersioning.Version Version { get; init; } = new("3.2.1");
+        public SemanticVersioning.Range SptVersion { get; init; } = new("~5.0.0");
         public List<string>? Incompatibilities { get; init; }
         public Dictionary<string, SemanticVersioning.Range>? ModDependencies { get; init; }
         public string? Url { get; init; } = "https://github.com/RaiRaiTheRaichu/SPT_All-The-Clothes-Mod";
@@ -412,69 +413,96 @@ namespace AllTheClothes
             return Task.CompletedTask;
         }
 
-        private Task GenerateKits()
+                        private Task GenerateKits()
         {
             var customizationDatabase = templateTable.Customization;
             var characterDatabase = templateTable.Character;
+
+            var baseTopKit = customizationDatabase.Values.First(x => x.Parent == (MongoId)"5cd944ca1388ce03a44dc2a4");
+            var baseLowerKit = customizationDatabase.Values.First(x => x.Parent == (MongoId)"5cd944d01388ce000a659df9");
 
             if (ModConfig.needKit.tops != null)
             {
                 foreach (var configTopData in ModConfig.needKit.tops)
                 {
-                    CustomizationItem customizationItem = new CustomizationItem()
+                    // 参照している Body と Hands パーツ本体の Side も Usec/Bear 対応に書き換える
+                    if (customizationDatabase.TryGetValue(configTopData.Value.body, out var bodyPart) && bodyPart.Properties != null)
+                    {
+                        bodyPart.Properties.Side = ["Usec", "Bear", "Savage"];
+                    }
+                    if (customizationDatabase.TryGetValue(configTopData.Value.hands, out var handsPart) && handsPart.Properties != null)
+                    {
+                        handsPart.Properties.Side = ["Usec", "Bear", "Savage"];
+                    }
+
+                    var clonedProps = JsonSerializer.Deserialize<CustomizationProperties>(
+                        JsonSerializer.Serialize(baseTopKit.Properties))!;
+
+                    clonedProps.Name = configTopData.Key;
+                    clonedProps.ShortName = configTopData.Key;
+                    clonedProps.Description = configTopData.Key;
+                    clonedProps.Side = ["Usec", "Bear"];
+                    clonedProps.AvailableAsDefault = false;
+                    clonedProps.DisableForMannequin = false;
+                    clonedProps.Body = configTopData.Value.body;
+                    clonedProps.Hands = configTopData.Value.hands;
+
+                    CustomizationItem customizationItem = new()
                     {
                         Id = configTopData.Value.id,
                         Name = configTopData.Key + "_kit",
                         Parent = (MongoId)"5cd944ca1388ce03a44dc2a4",
                         Type = "Item",
-                        Properties = new CustomizationProperties()
-                        {
-                            Name = configTopData.Key,
-                            ShortName = configTopData.Key,
-                            Description = configTopData.Key,
-                            Side = new List<string>() { "Usec", "Bear", "Savage" },
-                            ProfileVersions = [],
-                            AvailableAsDefault = false,
-                            DisableForMannequin = false,
-                            Body = configTopData.Value.body,
-                            Hands = configTopData.Value.hands
-                        },
-                        Prototype = (MongoId)"5cde9ec17d6c8b04723cf479"
+                        Properties = clonedProps,
+                        Prototype = baseTopKit.Id
                     };
 
-                    customizationDatabase.Add(configTopData.Value.id, customizationItem);
-                    characterDatabase.Add(configTopData.Value.id);
-                };
-            };
-            
+                    customizationDatabase[configTopData.Value.id] = customizationItem;
+                    if (!characterDatabase.Contains(configTopData.Value.id))
+                    {
+                        characterDatabase.Add(configTopData.Value.id);
+                    }
+                }
+            }
+
             if (ModConfig.needKit.lowers != null)
             {
                 foreach (var configLowerData in ModConfig.needKit.lowers)
                 {
-                    CustomizationItem customizationItem = new CustomizationItem()
+                    // 参照している Feet（ズボン）パーツ本体の Side も Usec/Bear 対応に書き換える
+                    if (customizationDatabase.TryGetValue(configLowerData.Value.feet, out var feetPart) && feetPart.Properties != null)
+                    {
+                        feetPart.Properties.Side = ["Usec", "Bear", "Savage"];
+                    }
+
+                    var clonedProps = JsonSerializer.Deserialize<CustomizationProperties>(
+                        JsonSerializer.Serialize(baseLowerKit.Properties))!;
+
+                    clonedProps.Name = configLowerData.Key;
+                    clonedProps.ShortName = configLowerData.Key;
+                    clonedProps.Description = configLowerData.Key;
+                    clonedProps.Side = ["Usec", "Bear"];
+                    clonedProps.AvailableAsDefault = false;
+                    clonedProps.DisableForMannequin = false;
+                    clonedProps.Feet = configLowerData.Value.feet;
+
+                    CustomizationItem customizationItem = new()
                     {
                         Id = configLowerData.Value.id,
                         Name = configLowerData.Key + "_kit",
                         Parent = (MongoId)"5cd944d01388ce000a659df9",
                         Type = "Item",
-                        Properties = new CustomizationProperties()
-                        {
-                            Name = configLowerData.Key,
-                            ShortName = configLowerData.Key,
-                            Description = configLowerData.Key,
-                            Side = new List<string>() { "Usec", "Bear", "Savage" },
-                            ProfileVersions = [],
-                            AvailableAsDefault = false,
-                            DisableForMannequin = false,
-                            Feet = configLowerData.Value.feet
-                        },
-                        Prototype = (MongoId)"5cde9ec17d6c8b04723cf479"
+                        Properties = clonedProps,
+                        Prototype = baseLowerKit.Id
                     };
 
-                    customizationDatabase.Add(configLowerData.Value.id, customizationItem);
-                    characterDatabase.Add(configLowerData.Value.id);
-                }; 
-            };
+                    customizationDatabase[configLowerData.Value.id] = customizationItem;
+                    if (!characterDatabase.Contains(configLowerData.Value.id))
+                    {
+                        characterDatabase.Add(configLowerData.Value.id);
+                    }
+                }
+            }
 
             return Task.CompletedTask;
         }
