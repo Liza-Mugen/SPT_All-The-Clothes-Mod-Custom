@@ -425,7 +425,7 @@ namespace AllTheClothes
             {
                 foreach (var configTopData in ModConfig.needKit.tops)
                 {
-                    // 参照している Body と Hands パーツ本体の Side も Usec/Bear 対応に書き換える
+                    // Update the 'Side' property of the referenced Body and Hands parts to support 'Usec/Bear'.
                     if (customizationDatabase.TryGetValue(configTopData.Value.body, out var bodyPart) && bodyPart.Properties != null)
                     {
                         bodyPart.Properties.Side = ["Usec", "Bear", "Savage"];
@@ -469,7 +469,7 @@ namespace AllTheClothes
             {
                 foreach (var configLowerData in ModConfig.needKit.lowers)
                 {
-                    // 参照している Feet（ズボン）パーツ本体の Side も Usec/Bear 対応に書き換える
+                    // Update the 'Side' property of the referenced Feet component to support 'Usec/Bear'.
                     if (customizationDatabase.TryGetValue(configLowerData.Value.feet, out var feetPart) && feetPart.Properties != null)
                     {
                         feetPart.Properties.Side = ["Usec", "Bear", "Savage"];
