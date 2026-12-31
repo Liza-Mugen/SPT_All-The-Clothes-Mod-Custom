@@ -12,14 +12,62 @@
 	"EnableMannequinHead": false,
 	"RemoveRefRequirement":  true,	// Changes the required Loyalty Levels from Ref to Ragman instead
 
-	"AllScavClothesFree": false, // All clothing added by this mod can be unlocked with no requirements
+	"AllScavClothesFree": true, // All clothing added by this mod can be unlocked with no requirements
 	"AllPMCClothesFree": false, // All vanilla clothing sold by Ragman can be unlocked with no requirements
 
-	"UseRagmanInsteadOfFence": false, // All scav/boss clothing will be sold by Ragman instead of Fence
+	"UseRagmanInsteadOfFence": true, // All scav/boss clothing will be sold by Ragman instead of Fence
 
 	// Edit the "needTrade" section, if you'd like to customize prices and requirements.
 	"needTrade":
 	{ // These are all the kits that need to be added to a trader.
+				"Top_BOSS_Wedge":
+		{// Localized name: The Wedge
+			"availability": true,
+			"suiteTradeID": "69e2427109707df7660efaa1",
+			"kitToSell": "69e2427109707df7660efa91",
+			"ragman": true,
+			"tradeRequirements":
+			{
+				"loyaltyLevel": 1,
+				"profileLevel": 45,
+				"standing": 0,
+				"prestigeLevel": 0,
+				"skillRequirements": [],
+				"questRequirements": [],
+				"itemRequirements":
+				[
+					{
+						"count": 5000000,
+						"_tpl": "5449016a4bdc2d6f028b456f"
+					}
+				],
+				"achievementRequirements": []
+			}
+		},
+		"Pants_BOSS_Wedge":
+		{// Localized name: The Wedge
+			"availability": true,
+			"suiteTradeID": "69e24294e0d3dc5cfd0314a2",
+			"kitToSell": "69e24294e0d3dc5cfd031492",
+			"ragman": true,
+			"tradeRequirements":
+			{
+				"loyaltyLevel": 1,
+				"profileLevel": 45,
+				"standing": 0,
+				"prestigeLevel": 0,
+				"skillRequirements": [],
+				"questRequirements": [],
+				"itemRequirements":
+				[
+					{
+						"count": 5000000,
+						"_tpl": "5449016a4bdc2d6f028b456f"
+					}
+				],
+				"achievementRequirements": []
+			}
+		},
 		"wild_body":
 		{ // Localized name: SCAV Top (var. 1)
 			"availability": true, // Should it show in the shop? Set to false to disable this item entirely.
@@ -268,7 +316,7 @@
 		},
 		"wild_Shturman_body_nohead":
 		{ // Localized name: Shturman's Parka
-			"availability": true,
+			"availability": false,
 			"suiteTradeID": "66a25ad9749915a5fbda9600",
 			"kitToSell": "66a25865a63c1499f7c11ceb",
 			"ragman": false,
@@ -299,7 +347,7 @@
 		},
 		"wild_Shturman_body_nohead_alt":
 		{ // Localized name: Shturman's Parka (Hood Down)
-			"availability": true,
+			"availability": false,
 			"suiteTradeID": "66a25addd40c7f8f9c9c1e24",
 			"kitToSell": "66a2586fff1bb6e3031a1eea",
 			"ragman": false,
@@ -603,7 +651,7 @@
 		},
 		"top_cultist_01":
 		{ // Localized name: Cultist Priest Top
-			"availability": false, // Deprecated by the official BSG one.
+			"availability": true, // Deprecated by the official BSG one.
 			"suiteTradeID": "66a25b27eaea817d200450ac",
 			"kitToSell": "66a258ca131ef292c721e9fa",
 			"ragman": false,
@@ -727,7 +775,7 @@
 		},
 		"top_boss_tagilla_nohead":
 		{ // Localized name: Tagilla's Chest
-			"availability": true,
+			"availability": false,
 			"suiteTradeID": "66a25b3be27be8a384e1dd8a",
 			"kitToSell": "66a258e3c6b9ee37e81abcd2",
 			"ragman": false,
@@ -912,7 +960,7 @@
 		},
 		"Top_BOSS_Birdeye_Alt":
 		{ // Localized name: Birdeye's Sweater & Shemagh (Alt)
-			"availability": true,
+			"availability": false,
 			"suiteTradeID": "66a25b531aa5eeb2a81b7d55",
 			"kitToSell": "6a3afa0ccc6ba1c62ec0b1e3",
 			"ragman": false,
@@ -974,7 +1022,7 @@
 		},
 		"Top_BOSS_Zryachi_hooddown":
 		{ // Localized name: Zryachiy's Ghillie Suit Top (Hood Down)
-			"availability": true,
+			"availability": false,
 			"suiteTradeID": "66a25b572b636a8a8cd2945f",
 			"kitToSell": "68ee81c0920831b641080d7f",
 			"ragman": false,
@@ -3299,7 +3347,14 @@
 	},
 	"needKit": { // These are all the uppers and lowers that need a kit generated.
 		"tops":
+		{// Localized name: Wedge Top
+		"Top_BOSS_Wedge":
 		{
+			"hands": "66043d59333907134309d649",
+			"body": "69e2427109707df7660efa26",
+			"id": "69e2427109707df7660efa91"
+		},
+
 			"wild_body":
 			{ // Localized name: SCAV Top (var. 1)
 				"hands": "5cc2e68f14c02e28b47de290", // ID of hands to use in first person for this top
@@ -3308,7 +3363,7 @@
 			},
 			"wild_body_3":
 			{ // Localized name: SCAV Top (var. 2)
-				"hands": "66a257d786e1ec519f8ad1b1",
+				"hands": "5cc2e68f14c02e28b47de290",
 				"body": "5d28ad7286f7742926686182",
 				"id": "66a2580d60dc871214f6c609"
 			},
@@ -3320,157 +3375,157 @@
 			},
 			"wild_body_2":
 			{ // Localized name: SCAV Raincoat
-				"hands": "66a257d56c9eec11b2527f63",
+				"hands": "5cc2e68f14c02e28b47de290",
 				"body": "5d28ad6986f77429275dba22",
 				"id": "66a25823bf3615f9a963992a"
 			},
 			"Wild_Dealmaker_body":
 			{ // Localized name: Reshala's Leather Jacket
-				"hands": "66a257998e8900f1b7744e82",
+				"hands": "6034d33392ec1c31037959dc",
 				"body": "5d28adcb86f77429242fc893",
 				"id": "66a25833df0de64791228fe9"
 			},
 			"wild_security_body_1":
 			{ // Localized name: GUARD Police Jacket
-				"hands": "66a257c524aaa24a3ffc7a40",
+				"hands": "5cc2e68f14c02e28b47de290",
 				"body": "5d28adfd86f774292364a6e5",
 				"id": "66a2583d4e0569aaa7014018"
 			},
 			"wild_security_body_2":
 			{ // Localized name: GUARD Security Sweater
-				"hands": "66a257c8ed748bf793da3e78",
+				"hands": "5cc2e68f14c02e28b47de290",
 				"body": "5d28ae2986f7742926686185",
 				"id": "66a25847bf2113d103de3045"
 			},
 			"wild_pmcBot_body":
 			{ // Localized name: RAIDER Jacket
-				"hands": "66a257c2c97c86f98c2d91ce",
+				"hands": "5cc2e68f14c02e28b47de290",
 				"body": "5d28ae4986f7742926686187",
 				"id": "66a25855b8ac917bfc1cfd52"
 			},
 			"wild_Shturman_body_nohead":
 			{ // Localized name: Shturman's Parka
-				"hands": "66a257a0b33deea01b59570b",
+				"hands": "5cc2e68f14c02e28b47de290",
 				"body": "66a25a1718eca9b1104be619",
 				"id": "66a25865a63c1499f7c11ceb"
 			},
 			"wild_Shturman_body_nohead_alt":
 			{ // Localized name: Shturman's Parka (Hood Down)
-				"hands": "66a257a0b33deea01b59570b",
+				"hands": "5cc2e68f14c02e28b47de290",
 				"body": "66a25a33bbfb47717a057581",
 				"id": "66a2586fff1bb6e3031a1eea"
 			},
 			"wild_Gluhar_body":
 			{ // Localized name: Glukhar's T-Shirt With PACA Top
-				"hands": "66a2578c98a33aac05c8d5da",
+				"hands": "6a7207dfb5fc03f68109f9b5",
 				"body": "5d5e7dd786f7744a7a274322",
 				"id": "66a2587c9c2b37866d4a934f"
 			},
 			"Tshirt_security_TshirtTatu_01":
 			{ // Localized name: GUARD Black T-Shirt
-				"hands": "66a257cbeffb1bfc57d168be",
+				"hands": "5cc2e68f14c02e28b47de290",
 				"body": "5d5e7e4a86f774279a21cc0d",
 				"id": "66a25885fe2cf952aa1fe3b5"
 			},
 			"Tshirt_security_TshirtTatu_02":
 			{ // Localized name: GUARD Black T-Shit (With Tatoos)
-				"hands": "66a257ce2f6fdb390b0de6a6",
+				"hands": "5cc2e68f14c02e28b47de290",
 				"body": "5d5e7e5d86f774279b4f4b01",
 				"id": "66a2588f5c3d6f142b3a0e91"
 			},
 			"Top_security_Husky":
 			{ // Localized name: GUARD Husky Hardshell Jacket
-				"hands": "66a257bfa270e6b4d2d2b250",
+				"hands": "5cc2e68f14c02e28b47de290",
 				"body": "5d5e7e7586f77427997cfb7f",
 				"id": "66a25897df999bf137f59a7b"
 			},
 			"Top_security_Gorka4":
 			{ // Localized name: GUARD Gorka 4 Top
-				"hands": "66a257bca1973c6788cb0cfc",
+				"hands": "5cc2e68f14c02e28b47de290",
 				"body": "5d5e7e8386f774393602d6fa",
 				"id": "66a258a02d7e21a0f4a65671"
 			},
 			"scav_kit_upper_meteor":
 			{ // Localized name: SCAV Meteor Jacket
-				"hands": "5df8eac086f77412640e2ea7",
+				"hands": "5cc2e68f14c02e28b47de290",
 				"body": "5df8a10486f77412672a1e3a",
 				"id": "66a258a9d499bd2e3ae151ca"
 			},
 			"wild_body_russia1":
 			{ // Localized name: SCAV Russia Jacket
-				"hands": "5e4bb49586f77406a313ec5a",
+				"hands": "5cc2e68f14c02e28b47de290",
 				"body": "5e4bb3ee86f77406975c934e",
 				"id": "66a258b00dbcfbc5da693c7b"
 			},
 			"Top_BOSS_Sanitar":
 			{ // Localized name: Sanitar's Medical Jacket
-				"hands": "66a2579dd7c05ac27b7b090b",
+				"hands": "6295e95e2ff06264a71c7c1f",
 				"body": "5e9975c486f774382b6320cb",
 				"id": "66a258b857b4dbe5bb3f6a35"
 			},
 			"wild_body_motocross":
 			{ // Localized name: SCAV Motocross Jacket
-				"hands": "5e9da2dd86f774054e7d0f63",
+				"hands": "5cc2e68f14c02e28b47de290",
 				"body": "5e9da1d086f774054a667134",
 				"id": "66a258c29f5820847f97dda3"
 			},
 			"top_cultist_01":
 			{ // Localized name: Cultist Priest Top
-				"hands": "66a257b0557e1310189c6ea9",
+				"hands": "6654957791883f6c9f0f1f50",
 				"body": "5fb53cc97b5d1342ee24bd63",
 				"id": "66a258ca131ef292c721e9fa"
 			},
 			"top_cultist_02":
 			{ // Localized name: Cultist Warrior Top
-				"hands": "66a257b8878cb262bdc7783f",
+				"hands": "6654957791883f6c9f0f1f50",
 				"body": "5fb53d0b7b5d1342ee24bd64",
 				"id": "66a258d44027130800bb9978"
 			},
 			"wild_body_rainparka":
 			{ // Localized name: SCAV Rain Parka
-				"hands": "5fd78fe9e3bfcf6cab4c9f54",
+				"hands": "5cc2e68f14c02e28b47de290",
 				"body": "5fd1eb3fbe3b7107d66cb645",
 				"id": "66a258d9b62c6a1374bdb20a"
 			},
 			"wild_body_underarmour":
 			{ // Localized name: SCAV Under Armour Jacket
-				"hands": "5fd7901bdd870108a754c0e6",
+				"hands": "5cc2e68f14c02e28b47de290",
 				"body": "5fd22d311add82653b5a704c",
 				"id": "66a258debfe22e94946ad169"
 			},
 			"top_boss_tagilla_nohead":
 			{ // Localized name: Tagilla's Chest
-				"hands": "66a257a4a5b72803728b43c9",
+				"hands": "5cc2e68f14c02e28b47de290",
 				"body": "66a25a3af12f29d8a2599527",
 				"id": "66a258e3c6b9ee37e81abcd2"
 			},
 			"wild_body_bomber":
 			{ // Localized name: SCAV Bomber Jacket
-				"hands": "618cf9540a5a59657e5f5677",
+				"hands": "5cc2e68f14c02e28b47de290",
 				"body": "619238266c614e6d15792bca",
 				"id": "66a258fb87757fff782ac456"
 			},
 			"wild_top_yellowcoat":
 			{ // Localized name: SCAV Yellow Coat
-				"hands": "6197aca964ae5436d76c1f98",
+				"hands": "5cc2e68f14c02e28b47de290",
 				"body": "618d1af10a5a59657e5f56f3",
 				"id": "66a258ffd44d4c4b708cf7fc"
 			},
 			"Top_BOSS_Blackknight":
 			{ // Localized name: Knight's Quarter-Zip Shirt & Patches
-				"hands": "66a2578987ab24fc2a96a009",
+				"hands": "4ef3f3739e45b527a7c40ae",
 				"body": "628796f2af0a053a6672c29a",
 				"id": "66a259095102e737db621905"
 			},
 			"Top_BOSS_BigPipe":
 			{ // Localized name: Big Pipe's Quarter-Zip Shirt
-				"hands": "66a257801da82820cdba09c0",
+				"hands": "68dbae61f35e3e0b350c8a59",
 				"body": "6287b16b05846043f15a790d",
 				"id": "66a2591e3761c0c6ee3e120e"
 			},
 			"Top_BOSS_Birdeye":
 			{ // Localized name: Birdeye's Sweater & Shemagh
-				"hands": "66a257841acb14f164477285",
+				"hands": "67ac82b05f7251f49d0e9b11",
 				"body": "628a6801805c5b6c100cc200",
 				"id": "66a2592a6b1df847bc3524ac"
 			},
@@ -3482,60 +3537,65 @@
 			},
 			"Top_BOSS_Zryachi":
 			{ // Localized name: Zryachiy's Ghillie Suit Top
-				"hands": "66a257a7c9b69da749500caf",
+				"hands": "5d1f5ac086f7744bcd1345a0",
 				"body": "63628b825c1b30a79d09ccb9",
 				"id": "66a2593329bb1f6f5165bc55"
 			},
 			"Top_BOSS_Zryachi_hooddown":
 			{ // Localized name: Zryachiy's Ghillie Suit Top (Hood Down)
-				"hands": "66a257a7c9b69da749500caf",
+				"hands": "5cc2e68f14c02e28b47de290",
 				"body": "68ebe68fee0fae95280cf780",
 				"id": "68ee81c0920831b641080d7f"
 			},
 			"wild_body_victory":
 			{ // Localized name: SCAV "Victory" Jacket
-				"hands": "6391c6205dbbdb3b1b049840",
+				"hands": "5cc2e68f14c02e28b47de290",
 				"body": "637df28ac22da5bb8d046935",
 				"id": "66a25936fa20fd14b0d4b0ad"
 			},
 			"Top_BOSS_Kaban":
 			{ // Localized name: Kaban's Pullover & Long Coat
-				"hands": "66a25790f60df29d328038db",
+				"hands": "6572eafead200ced8e0f051a",
 				"body": "648067b8aa32c2049f098463",
 				"id": "66a2593faae89d275adbb738"
 			},
 			"wild_body_feldparka":
 			{ // Localized name: Bundeswehr Feldparka
-				"hands": "64ac23c449d74fd5ec0a124e",
+				"hands": "5cc2e68f14c02e28b47de290",
 				"body": "64a2edba08d26f8d62049c06",
 				"id": "66a2594ae55dd274d4020892"
 			},
 			"Top_BOSS_Kolontai":
 			{ // Localized name: Kollontay's Armored Blue Tiger Top
-				"hands": "66a25796aa1f7ae561cf325f",
+				"hands": "69cf7b50bf01912d7909c428",
 				"body": "654b5eb7a29f3736215dd030",
 				"id": "66a25954c8242edbdc70879f"
 			},
 			"wild_security_body_bratva_1":
 			{ // Localized name: SCAV Leather Mobster Jacket
-				"hands": "66a257aa420d1143e2a4d8aa",
+				"hands": "5cc2e68f14c02e28b47de290",
 				"body": "65749b8fe32c4e3f7907bf42",
 				"id": "66a2595e5f3b014c96666890"
 			},
 			"wild_security_body_bratva_2":
 			{ // Localized name: SCAV Leather Mobster Jacket (Zipped)
-				"hands": "66a257adb60eae28a2c1986b",
+				"hands": "5cc2e68f14c02e28b47de290",
 				"body": "65749ba32fdb04fb79092d37",
 				"id": "66a25966f78c597fec6c639b"
 			},
 			"Top_BOSS_Partizan":
 			{ // Localized name: Partisan's Winter Jacket
-				"hands": "6764d7a26b1c1b1d3fffaa2b",
+				"hands": "6436a4c2b6b75d4c89077fbd",
 				"body": "66aa5d36f641b13ad238f8c3",
 				"id": "6764d55226c607ad42f6d6c0"
 			}
 		},
 		"lowers": {
+			"Pants_BOSS_Wedge":
+			{// Localized name: Wedge Pants
+			"feet": "69e24294e0d3dc5cfd031434",
+			"id": "69e24294e0d3dc5cfd031492"
+			},
 			"wild_feet": { // Localized name: SCAV Jeans
 				"feet": "5cc2e5d014c02e15d53d9c03",
 				"id": "66a2596ecd2a6fa35961de0a"
